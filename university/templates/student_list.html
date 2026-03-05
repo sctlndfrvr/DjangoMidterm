@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>All Students</h1>
+    <ul>
+        {% for student in students %}
+            <li>
+                <strong><a href="/students/{{ student.id }}/">{{ student.name }}</a></strong> <br>
+                Major: {{ student.major }} | Year: {{ student.enrollment_year }}
+            </li>
+            <hr>
+        {% endfor %}
+    </ul>
+</body>
+</html>

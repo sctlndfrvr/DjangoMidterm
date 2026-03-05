@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course List</title>
+</head>
+<body>
+    <h1>All University Courses</h1>
+    
+    <ul>
+        {% for course in courses %}
+            <li>
+                <strong>{{ course.title }}</strong> ({{ course.code }}) <br>
+                Professor: {{ course.professor.name }} | Credits: {{ course.credits }}
+            </li>
+            <hr>
+        {% empty %}
+            <p>No courses found in the database.</p>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Student: {{ student.name }}</h1>
+    <p>Email: {{ student.email }}</p>
+    <p>Major: {{ student.major }}</p>
+
+    <h3>My Courses:</h3>
+    <ul>
+        {% for enr in enrollments %}
+            <li>{{ enr.course.title }} (Grade: {{ enr.grade }})</li>
+        {% empty %}
+            <li>Not enrolled in any courses.</li>
+        {% endfor %}
+    </ul>
+    <br>
+    <a href="/students/">Back to all students</a>
+</body>
+</html>
