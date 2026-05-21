@@ -18,6 +18,7 @@ class Student(models.Model):
     email = models.EmailField()
     enrollment_year = models.IntegerField()
     major = models.CharField(max_length=50)
+    photo = models.ImageField(upload_to='student_photos/')
 
 class Enrollment(models.Model):
     student = models.ForeignKey(Student, on_delete=models.CASCADE)

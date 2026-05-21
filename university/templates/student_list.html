@@ -2,14 +2,53 @@
 <html>
 <body>
     <h1>All Students</h1>
+    <div>
+        <strong>User: {{ user.username }}</strong>
+
+        <form action="{% url 'logout' %}" method="POST" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" style="margin-left: 10px;">Logout</button>
+        </form>
+    </div>
+
+    <a href="{% url 'student_create' %}" style="font-size: 18px; font-weight: bold;">[+ Add New Student]</a>
+    <br><br>
+
+    <form method="GET">
+        <label>Search:</label>
+        <input type="text" name="q" value="{{ search_query }}" placeholder="Enter Name">
+
+        <label>Sort by:</label>
+        <select name="sort">
+            <option value="name" {% if sort_by == 'name' %}selected{% endif %}>Name (A-Z)</option>
+            <option value="-name" {% if sort_by == '-name' %}selected{% endif %}>Name (Z-A)</option>
+        </select>
+        <button type="submit">Apply</button>
+    </form>
+    <br>
+
     <ul>
-        {% for student in students %}
+        {% for student in page_obj %}
             <li>
                 <strong><a href="/students/{{ student.id }}/">{{ student.name }}</a></strong> <br>
                 Major: {{ student.major }} | Year: {{ student.enrollment_year }}
+                <br>
+                <a href="{% url 'student_delete' student.id %}" style="color: red;">[Delete]</a>
+                <hr>
             </li>
-            <hr>
         {% endfor %}
     </ul>
+
+    <div>
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}&sort={{ sort_by }}&q={{ search_query }}"> Previous </a>
+        {% endif %}
+
+        <span> Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}&sort={{ sort_by }}&q={{ search_query }}"> Next </a>
+        {% endif %}
+    </div>
 </body>
 </html>

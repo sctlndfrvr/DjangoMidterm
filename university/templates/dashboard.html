@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>University Dashboard</title>
+</head>
+<body>
+    <h1>University Dashboard</h1>
+
+    <p><strong>Total Students:</strong> {{ total_students }}</p>
+    <p><strong>Total Courses:</strong> {{ total_courses }}</p>
+    <p><strong>Professors:</strong> {{ total_professors }}</p>
+
+    <hr>
+
+    <h2>Settings</h2>
+    <ul>
+        <li><a href="{% url 'student_list' %}">Manage Students</a></li>
+        <li><a href="{% url 'course_list' %}" >View Courses</a></li>
+        <li><a href="{% url 'student_api_list' %}">Student JSON API</a></li>
+    </ul>
+
+</body>
+</html>

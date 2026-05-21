@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Are you sure you want to delete {{ student.name }}?</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" style="color: red;">Yes, Delete</button>
+        <a href="{% url 'student_list' %}">Cancel</a>
+    </form>
+</body>
+</html>

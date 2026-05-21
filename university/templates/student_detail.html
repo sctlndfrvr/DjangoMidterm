@@ -2,6 +2,12 @@
 <html>
 <body>
     <h1>Student: {{ student.name }}</h1>
+    {% if student.photo %}
+        <img src="{{ student.photo.url }}" alt="Photo of {{ student.name }}" width="150">
+    {% else %}
+        <p>No photo uploaded</p>
+    {% endif %}
+
     <p>Email: {{ student.email }}</p>
     <p>Major: {{ student.major }}</p>
 
